@@ -1,414 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Natural Language Computing Laboratory @ University of Seoul</title>
-  <link rel="icon" type="image/jpg" href="/images/uos_icon.jpg">
-  <meta name="description" content="NLC Lab @ UoS">
-  <link href="./github-light.css" rel="stylesheet">
-  <link href="./style.css" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
-  <style>
-    body {
-        font-family: "Poppins", sans-serif;
-        margin: 0;
-        padding: 0;
-        background: #d4d4d4b7;
-    }
-        
-    .title {
-      width: 100%;
-      max-width: 1200px;        /* navbar 폭과 시각적으로 맞춤 */
-      margin: 0 auto;           /* ⭐ 항상 가운데 */
-      min-height: 4cm;          /* 웹에서 높이 유지 */
-      display: flex;
-      align-items: center;
-      justify-content: center;  /* ⭐ h1 중앙 정렬 */
-      color: rgba(0, 0, 0, 0.77);
-      font-family: "Merriweather", serif;
-      font-size: larger;
-      text-align: center;
-    }
-
-    .title h1 {
-      margin: 0;
-      font-size: 42px;          /* 웹 기본 */
-      font-weight: 400;
-      letter-spacing: 0.04em;
-    }
-
-    .content {
-      width: 100%;
-      background-color: #ffffff; 
-      min-height: calc(100vh - 10cm); 
-      padding-bottom: 1cm; 
-    }
-
-    .content-container {
-      font-family: "Roboto Mono", monospace;
-      font-weight: 300;
-      margin: 0 auto;
-      max-width: 1200px;
-      background-color: #ffffffda;
-      padding: 30px;
-      color: rgb(68, 61, 57);
-    }
-
-    span {margin-top:50px;
-      display:flex;
-    }
-
-    span:before, span:after {
-      color:white;
-      content:'';
-      flex:1;
-      border-bottom:groove 2px;
-      margin:auto 0.25em;
-      box-shadow: 0 -1px ;/* ou 0 1px si border-style:ridge */
-    }
-
-
-    .navbar-container {
-      width: 100%;
-      background-color: rgb(255, 255, 255); 
-    }
-
-    .navbar {
-        width: 85%; 
-        max-width: 100%;
-        margin: 0 auto;
-        /* margin-right: 10%;  */
-        color: rgb(24, 23, 23);
-        height: 2cm;
-        display: flex;
-        align-items: center; /* 아이템들을 수직으로 가운데 정렬 */
-        /* padding: 10px; */
-    }
-    .navbar .brand {
-        display: flex;
-        align-items: center; /* 이미지와 텍스트를 수직으로 가운데 정렬 */
-        margin-left: 20px; /* 이미지와 텍스트 사이에 여백 추가 */
-    }
-
-    .navbar .brand p {
-      font-family: "Merriweather";
-      font-size: 24px;
-      color: rgb(68, 96, 173);
-    }
-
-    .navbar .brand img {
-        height: 30px; /* 이미지 크기 조정 */
-        margin-right: 30px; /* 이미지와 텍스트 사이에 여백 추가 */
-    }
-    .navbar .nav-links {
-        display: flex;
-        margin-left: auto; /* 버튼들을 오른쪽으로 밀어냄 */
-        gap: 20px;
-    }
-    .navbar .nav-links a {
-        color: rgb(24, 23, 23);
-        padding: 14px 20px;
-        text-decoration: none;
-        text-align: center;
-        font-size: 1.2em;
-    }
-
-    .navbar .nav-links a:hover {
-      text-decoration: underline;
-    }
-
-    #bottom-container {
-      width: 100%;
-      background-color: rgb(61, 61, 61); 
-      height: 3cm;
-      display: flex;
-      align-items: center;
-      color: rgba(255, 255, 255, 0.692);
-      line-height: 80%;
-    }
-
-    #bottom-navbar {
-      margin-left: 30%;
-    }
-
-    #footer-container {
-      width: 100%;
-      background-color: rgb(0, 0, 0); /* 배경색을 로얄블루로 변경 */
-    }
-
-    #footer-navbar {
-      max-width: 100%;
-      margin: 0 auto;
-      background-color: black; 
-      height: 1cm;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: rgba(255, 255, 255, 0.692);
-      font-size: 1em;
-    }
-
-    .sparse-list:last-child{
-      margin-bottom: 0;
-    }
-
-    /* 1) 전역: 박스 크기 계산 안정화 */
-    *, *::before, *::after { box-sizing: border-box; }
-    img { max-width: 100%; height: auto; }
-
-    /* 2) 모바일/태블릿 대응 */
-    @media (max-width: 768px) {
-      /* 컨텐츠: 20% 마진 -> 모바일에서는 패딩 기반으로 */
-      .content-container {
-        margin-left: 0;
-        margin-right: 0;
-        padding: 0 16px;
-        font-size: 16px;
-      }
-
-      /* 상단 네비게이션: 한 줄 고정 -> 줄바꿈/세로 배치 */
-      .navbar {
-        width: 100%;
-        height: auto;            /* 2cm 고정 높이 해제 */
-        padding: 12px 16px;
-        flex-direction: column;  /* 세로 배치 */
-        align-items: flex-start;
-        gap: 10px;
-      }
-
-      .navbar .brand {
-        margin-left: 0;
-      }
-
-      .navbar .brand img {
-        width: 54px;             /* 모바일에서 로고 약간 축소 */
-        margin-right: 12px;
-      }
-
-      .navbar .brand p {
-        font-size: 18px;
-      }
-
-      .navbar .nav-links {
-        width: 100%;
-        margin-left: 0;
-        gap: 8px;
-        flex-wrap: wrap;         /* 줄바꿈 허용 */
-      }
-
-      .navbar .nav-links a {
-        padding: 10px 12px;
-        font-size: 1rem;
-      }
-
-      /* 헤더(배경 이미지 영역): 고정 500px + 큰 글씨 -> clamp로 유연하게 */
-      .header {
-        height: min(420px, 55vh);
-        padding: 24px 16px;
-      }
-
-      .header h1 {
-        font-size: clamp(28px, 7vw, 44px);
-        text-align: center;
-      }
-
-      .header h2 {
-        font-size: clamp(16px, 4.5vw, 22px);
-        text-align: center;
-      }
-
-      .header .line {
-        width: min(80vw, 630px); /* 630px 고정 -> 화면에 맞추기 */
-        height: 4px;
-        margin: 20px 0;
-      }
-
-      /* 하단 영역: margin-left:30% -> 0, 높이 고정 -> 자동 */
-      #bottom-container {
-        height: auto;            /* 3cm 고정 높이 해제 */
-        padding: 16px;
-      }
-
-      #bottom-navbar {
-        margin-left: 0;
-      }
-
-      #footer-navbar {
-        height: auto;            /* 1cm 고정 높이 해제 */
-        padding: 10px 16px;
-        text-align: center;
-        line-height: 1.4;
-      }
-
-      /* ===== 모바일: 가로 스와이프 네비게이션 ===== */
-      @media (max-width: 768px) {
-        .navbar .nav-links{
-          display: flex;                /* 혹시 숨겨져 있으면 강제 표시 */
-          flex-wrap: nowrap;            /* ❗ 줄바꿈 금지 */
-          overflow-x: auto;             /* 가로 스크롤 */
-          -webkit-overflow-scrolling: touch;
-          width: 100%;
-          gap: 8px;
-          padding: 6px 0;
-        }
-
-        /* 스크롤바 숨김 (모바일에서 깔끔) */
-        .navbar .nav-links::-webkit-scrollbar{
-          display: none;
-        }
-
-        .navbar .nav-links a{
-          flex: 0 0 auto;               /* 크기 고정 */
-          white-space: nowrap;          /* 글자 줄바꿈 방지 */
-          padding: 10px 14px;
-          border-radius: 999px;         /* pill 형태 */
-          background: rgba(255,255,255,0.12);
-          font-size: 15px;
-        }
-      }
-
-      @media (max-width: 768px) {
-        .title {
-          min-height: auto;
-          padding: 20px 16px;
-        }
-
-        .title h1 {
-          font-size: clamp(24px, 7vw, 36px);
-          line-height: 1.15;
-        }
-      }
-
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Members · NLC Lab · University of Seoul</title>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-
-  <!-- University Symbol -->
-  <div class="navbar-container">
-    <div class="navbar">
-      <div class="brand">
-          <img src="images/uos_icon2.png" alt="University Symbol"  style="width: 70px; height: auto;"> 
-          <p>NLC Lab @UOS</p>
-      </div>
-      <div class="nav-links">
-          <a href="index.html">Home</a>
-          <a href="members.html">Members</a>
-          <a href="research.html">Research</a>
-          <a href="publications.html">Publications</a>
-          <a href="contact.html">Hiring</a>
-      </div>
-    </div> 
+<a class="skip" href="#main" lang="en">Skip to content</a>
+<header class="site-header"><div class="wrap top"><a class="brand" href="index.html" aria-label="NLC Lab home"><img src="images/uos_icon2.png" alt="" width="42" height="22"><span>NLC Lab<small>UNIVERSITY OF SEOUL</small></span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="members.html" aria-current="page">Members</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="contact.html">Hiring</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <section class="subhero"><div class="wrap">
+    <p class="eyebrow">University of Seoul · NLC Lab</p>
+    <h1>Members</h1>
+  </div></section>
+  <div class="wrap subpage"><section class="cluster"><h2>Faculty</h2><article class="member-card faculty">
+  <img src="images/kj.jpg" alt="Portrait of Kyungjae Lee" class="portrait" loading="lazy" width="108" height="135">
+  <div><h3>Kyungjae Lee</h3><p><strong>Assistant Professor</strong><br>
+  Department of Computer Science, University of Seoul<br>Email: <a href="mailto:kyungjae.lee@uos.ac.kr">kyungjae.lee@uos.ac.kr</a></p>
+  <div class="member-links"><a href="https://lkj0509.github.io/">Homepage</a><a href="https://scholar.google.com/citations?user=bGeInhoAAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a></div></div>
+</article></section><section class="cluster"><h2>Students</h2><div class="member-grid"><article class="member-card">
+  <img src="images/ms.jpg" alt="Portrait of Minsoo Gyeong" class="portrait" loading="lazy" width="108" height="135">
+  <div><h3>Minsoo Gyeong</h3><p><strong>Integrated BS/MS Degree</strong><br>
+  Email: <a href="mailto:kkms4641@uos.ac.kr">kkms4641@uos.ac.kr</a></p>
+  <div class="member-links"><a href="https://gyeongminsu.github.io/">Homepage</a></div></div>
+</article><article class="member-card">
+  <img src="images/mj.jpg" alt="Portrait of Minjae Kim" class="portrait" loading="lazy" width="108" height="135">
+  <div><h3>Minjae Kim</h3><p><strong>MS Degree</strong><br>
+  Email: <a href="mailto:minjae6931@uos.ac.kr">minjae6931@uos.ac.kr</a></p>
   </div>
-
-  <div class="title">
-    <h1>MEMBERS</h1>
+</article><article class="member-card">
+  <img src="images/empty.png" alt="" class="placeholder" loading="lazy" width="108" height="135">
+  <div><h3>Jaeseok Lee</h3><p><strong>Integrated BS/MS Degree</strong><br>
+  Email: <a href="mailto:jepetolee@gmail.com">jepetolee@gmail.com</a></p>
   </div>
-
-  <div class="content">
-    <ul class="content-container">
-      <div style="line-height:160%; font-size:17px;">
-
-        <span><h2>Faculty</h2></span>
-        <div class="member1">
-            <img width="260px" height="auto" src="images/kj.jpg" alt="Profile Picture">
-            
-            <h3>Kyungjae Lee</h3>
-            <p class="team-description"><b>Assistant Professor</b>
-            <br> Department of Computer Science, University of Seoul
-            <br> Email: kyungjae.lee@uos.ac.kr
-            <br>
-            <a href="https://lkj0509.github.io/">[<u>Homepage</u>]</a>
-            <a href="https://scholar.google.com/citations?user=bGeInhoAAAAJ&hl=en&oi=ao">[<u>Google Scholar</u>]</a>
-            </p>
-        </div>
-        </br>
-        <span><h2> Students </h2></span>
-        <br>
-        <!-- <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between;"> -->
-        <div style="display: flex; flex-wrap: wrap; gap: 160px; justify-content: flex-start; align-items: flex-start;">
-          <div class="member2">
-              <img width="260px" height="auto" class="img-fluid mb-2" src="images/ms.jpg" />
-              <h3>Minsoo Gyeong</h3>
-              <p class="team-description"><b>Integrated BS/MS Degree</b>
-              <br> Email: kkms4641@uos.ac.kr
-              <br><a href="https://gyeongminsu.github.io/">[<u>Homepage</u>]</a>
-              </p>
-          </div>
-          <div class="member2">
-              <img width="260px" height="auto" class="img-fluid mb-2" src="images/mj.jpg" />
-              <h3>Minjae Kim</h3>
-              <p class="team-description"><b>MS Degree</b>
-              <br> Email: minjae6931@uos.ac.kr
-              <!-- <br><a href="https://gyeongminsu.github.io/">[<u>Homepage</u>]</a> -->
-              </p>
-          </div>
-          <div class="member3">
-            <img width="260px" height="auto" class="img-fluid mb-3" src="images/empty.png" />
-            <h3>Jaeseok Lee</h3>
-            <p class="team-description"><b>Undergraduate Student</b>
-            <br> Email: jepetolee@gmail.com
-            <!-- <br><a href="https://gyeongminsu.github.io/">[<u>Homepage</u>]</a> -->
-            </p>
-          </div>
-          
-          <div class="member3">
-            <img width="260px" height="auto" class="img-fluid mb-4" src="images/empty.png" />
-            <h3>Dongchan Park</h3>
-            <p class="team-description"><b>Undergraduate Student</b>
-            <br> Email: chan060304@uos.ac.kr
-            <!-- <br><a href="https://gyeongminsu.github.io/">[<u>Homepage</u>]</a> -->
-            </p>
-          </div>
-          <div class="member3">
-            <img width="260px" height="auto" class="img-fluid mb-4" src="images/empty.png" />
-            <h3>Jungmook Kim</h3>
-            <p class="team-description"><b>Undergraduate Student</b>
-            <br> Email: wjdanr0869@gmail.com
-            </p>
-          </div>
-          <div class="member4">
-            <img width="260px" height="auto" class="img-fluid mb-5" src="images/empty.png" />
-            <h3>Hojin Cho</h3>
-            <p class="team-description"><b>Undergraduate Student</b>
-            <br> Email: saku07891@gmail.com
-            </p>
-          </div>
-
-        </div>
-        <!-- <div style="display: flex; gap: 130px; justify-content: center; align-items: flex-start;"> -->
-        
-        <!-- </div> -->
-      </div>
-    </ul>
+</article><article class="member-card">
+  <img src="images/empty.png" alt="" class="placeholder" loading="lazy" width="108" height="135">
+  <div><h3>Hojin Cho</h3><p><strong>Integrated BS/MS Degree</strong><br>
+  Email: <a href="mailto:saku07891@gmail.com">saku07891@gmail.com</a></p>
   </div>
-
-  <!-- Bottom Navbar -->
-  <div id="bottom-container">
-    <div id="bottom-navbar">
-      <ul>
-        <p>Information and Technology Building 304</br></p>
-        <p>University of Seoul, 163 Seoulsiripdaero, Dongdaemun-gu, Seoul 02504, South Korea</p>
-      </ul>
-    </div>
+</article><article class="member-card">
+  <img src="images/empty.png" alt="" class="placeholder" loading="lazy" width="108" height="135">
+  <div><h3>Junghyun Han</h3><p><strong>Ph.D. Degree</strong><br>
+  Email: <a href="mailto:hanjh628@gmail.com">hanjh628@gmail.com</a></p>
   </div>
-
-  <!-- Footer Navbar -->
-  <div id="footer-container">
-    <div id="footer-navbar">
-      <div class="copyright">Copyright 2024, Natural Language Computing Lab, Department of Computer Science at The University of SEOUL.</div>
-            
-    </div>
-  </div>
-
-
+<!-- </article><article class="member-card">
+  <img src="images/empty.png" alt="" class="placeholder" loading="lazy" width="108" height="135">
+  <div><h3></h3><p><strong>Undergraduate Student</strong><br>
+  Email: <a href="mailto:xx@uos.ac.kr"></a></p>
+  </div> -->
+</article></div></section></div>
+</main>
+<footer><div class="wrap">
+<strong>Natural Language Computing Laboratory · University of Seoul</strong><br>
+Information and Technology Building, Room 304<br>
+University of Seoul, 163 Seoulsiripdaero, Dongdaemun-gu, Seoul 02504, South Korea
+</div></footer>
 </body>
 </html>
