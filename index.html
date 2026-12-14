@@ -1,368 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Natural Language Computing Laboratory @ University of Seoul</title>
-  <link rel="icon" type="image/jpg" href="/images/uos_icon.jpg">
-  <meta name="description" content="NLC Lab @ UoS">
-  <link href="./github-light.css" rel="stylesheet">
-  <link href="./style.css" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-
-  <style>
-    body {
-        font-family: "Poppins", sans-serif;
-        margin: 0;
-        padding: 0;
-        background: #ffffff;
-    }
-        
-    .header {
-        background-image: url('images/home2.jpg');
-        background-size: cover;
-        background-position: center;
-        height: 500px;
-        color: white;
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .header h1 {
-        margin: 0;
-        font-size: 5em;
-        font-family: "Merriweather", serif;
-        font-weight: 400;
-        
-    }
-
-    .header h2 {
-        margin: 0;
-        font-size: 2em;
-        font-family: "Merriweather", serif;
-        font-weight: 400;
-    }
-
-    .header .line {
-            width: 630px;
-            height: 6px;
-            background-color: rgb(255, 255, 255);
-            margin: 50px 0;
-    }
-
-
-    .content-container {
-      font-family: "Poppins";
-      font-weight: 400;
-      margin-left: 20%;
-      margin-right: 20%;
-      font-size: 17px;
-      color: rgb(102, 94, 94);
-      min-height: calc(100vh - 10cm); 
-      padding-bottom: 1cm; 
-    }
-
-    span {
-      font-family: "Merriweather";
-      font-weight: 700;
-      font-style: normal;
-    }
-
-    .navbar-container {
-      width: 100%;
-      background-color: rgb(255, 255, 255); 
-    }
-
-    .navbar {
-      width: 85%; 
-      max-width: 100%;
-      margin: 0 auto;
-      color: rgb(24, 23, 23);
-      height: 2cm;
-      display: flex;
-      align-items: center; 
-    }
-
-    .navbar .brand {
-      display: flex;
-      align-items: center; /* 이미지와 텍스트를 수직으로 가운데 정렬 */
-      margin-left: 20px; /* 이미지와 텍스트 사이에 여백 추가 */
-    }
-
-    .navbar .brand p {
-      font-family: "Merriweather";
-      font-size: 24px;
-      color: rgb(68, 96, 173);
-    }
-
-    .navbar .brand img {
-        height: 30px; /* 이미지 크기 조정 */
-        margin-right: 30px; /* 이미지와 텍스트 사이에 여백 추가 */
-    }
-    .navbar .nav-links {
-        display: flex;
-        margin-left: auto; /* 버튼들을 오른쪽으로 밀어냄 */
-        gap: 20px;
-    }
-    .navbar .nav-links a {
-        color: rgb(24, 23, 23);
-        padding: 14px 20px;
-        text-decoration: none;
-        text-align: center;
-        font-size: 1.2em;
-    }
-
-    .navbar .nav-links a:hover {
-      text-decoration: underline;
-    }
-
-    #bottom-container {
-      width: 100%;
-      background-color: rgb(61, 61, 61); 
-      height: 3cm;
-      display: flex;
-      align-items: center;
-      color: rgba(255, 255, 255, 0.692);
-      line-height: 80%;
-    }
-
-    #bottom-navbar {
-      margin-left: 30%;
-    }
-
-    #footer-container {
-      width: 100%;
-      background-color: rgb(0, 0, 0); /* 배경색을 로얄블루로 변경 */
-      
-    }
-
-    #footer-navbar {
-      max-width: 100%;
-      margin: 0 auto;
-      background-color: black; 
-      height: 1cm;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: rgba(255, 255, 255, 0.692);
-      font-size: 1em;
-    }
-
-
-    /* 1) 전역: 박스 크기 계산 안정화 */
-    *, *::before, *::after { box-sizing: border-box; }
-    img { max-width: 100%; height: auto; }
-
-    /* 2) 모바일/태블릿 대응 */
-    @media (max-width: 768px) {
-      /* 컨텐츠: 20% 마진 -> 모바일에서는 패딩 기반으로 */
-      .content-container {
-        margin-left: 0;
-        margin-right: 0;
-        padding: 0 16px;
-        font-size: 16px;
-      }
-
-      /* 상단 네비게이션: 한 줄 고정 -> 줄바꿈/세로 배치 */
-      .navbar {
-        width: 100%;
-        height: auto;            /* 2cm 고정 높이 해제 */
-        padding: 12px 16px;
-        flex-direction: column;  /* 세로 배치 */
-        align-items: flex-start;
-        gap: 10px;
-      }
-
-      .navbar .brand {
-        margin-left: 0;
-      }
-
-      .navbar .brand img {
-        width: 54px;             /* 모바일에서 로고 약간 축소 */
-        margin-right: 12px;
-      }
-
-      .navbar .brand p {
-        font-size: 18px;
-      }
-
-      .navbar .nav-links {
-        width: 100%;
-        margin-left: 0;
-        gap: 8px;
-        flex-wrap: wrap;         /* 줄바꿈 허용 */
-      }
-
-      .navbar .nav-links a {
-        padding: 10px 12px;
-        font-size: 1rem;
-      }
-
-      /* 헤더(배경 이미지 영역): 고정 500px + 큰 글씨 -> clamp로 유연하게 */
-      .header {
-        height: min(420px, 55vh);
-        padding: 24px 16px;
-      }
-
-      .header h1 {
-        font-size: clamp(28px, 7vw, 44px);
-        text-align: center;
-      }
-
-      .header h2 {
-        font-size: clamp(16px, 4.5vw, 22px);
-        text-align: center;
-      }
-
-      .header .line {
-        width: min(80vw, 630px); /* 630px 고정 -> 화면에 맞추기 */
-        height: 4px;
-        margin: 20px 0;
-      }
-
-      /* 하단 영역: margin-left:30% -> 0, 높이 고정 -> 자동 */
-      #bottom-container {
-        height: auto;            /* 3cm 고정 높이 해제 */
-        padding: 16px;
-      }
-
-      #bottom-navbar {
-        margin-left: 0;
-      }
-
-      #footer-navbar {
-        height: auto;            /* 1cm 고정 높이 해제 */
-        padding: 10px 16px;
-        text-align: center;
-        line-height: 1.4;
-      }
-
-      /* ===== 모바일: 가로 스와이프 네비게이션 ===== */
-      @media (max-width: 768px) {
-        .navbar .nav-links{
-          display: flex;                /* 혹시 숨겨져 있으면 강제 표시 */
-          flex-wrap: nowrap;            /* ❗ 줄바꿈 금지 */
-          overflow-x: auto;             /* 가로 스크롤 */
-          -webkit-overflow-scrolling: touch;
-          width: 100%;
-          gap: 8px;
-          padding: 6px 0;
-        }
-
-        /* 스크롤바 숨김 (모바일에서 깔끔) */
-        .navbar .nav-links::-webkit-scrollbar{
-          display: none;
-        }
-
-        .navbar .nav-links a{
-          flex: 0 0 auto;               /* 크기 고정 */
-          white-space: nowrap;          /* 글자 줄바꿈 방지 */
-          padding: 10px 14px;
-          border-radius: 999px;         /* pill 형태 */
-          background: rgba(255,255,255,0.12);
-          font-size: 15px;
-        }
-      }
-
-    }
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NLC Lab · University of Seoul</title>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap top"><a class="brand" href="index.html" aria-label="NLC Lab home"><img src="images/uos_icon2.png" alt="" width="42" height="22"><span>NLC Lab<small>UNIVERSITY OF SEOUL</small></span></a><nav aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="members.html">Members</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="contact.html">Hiring</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section id="home" class="hero"><div class="campus-photos" aria-hidden="true">
+<img class="campus-photo is-current" src="assets/campus-1.webp" alt="" width="2048" height="1396" style="--position:62% 59%;--mobile-x:69%" fetchpriority=high>
+<img class="campus-photo" src="assets/campus-2.webp" alt="" width="2048" height="1067" style="--position:63% 61%;--mobile-x:67%" decoding=async>
+<img class="campus-photo" src="assets/campus-3.webp" alt="" width="2047" height="740" style="--position:72% 44%;--mobile-x:72%" decoding=async>
+<img class="campus-photo" src="assets/campus-4.webp" alt="" width="2048" height="906" style="--position:57% 54%;--mobile-x:58%" decoding=async>
+</div><div class="wrap">
+<p class="eyebrow">University of Seoul · NLC Lab</p>
+<h1>Natural Language Computing Laboratory</h1>
+</div><div class="wrap campus-controls-wrap"><div class="campus-controls" role="group" aria-label="Campus photos" hidden>
+<button type="button" class="campus-toggle" aria-label="Pause campus slideshow"><svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10m6-10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 7 5-7 5z" fill="currentColor"/></svg></button>
+<button class="campus-dot" type="button" aria-label="Centennial Memorial Hall at dusk" aria-pressed="true"><span></span></button><button class="campus-dot" type="button" aria-label="Campus panorama at blue hour" aria-pressed="false"><span></span></button><button class="campus-dot" type="button" aria-label="Tree-lined campus walk at dusk" aria-pressed="false"><span></span></button><button class="campus-dot" type="button" aria-label="Autumn campus panorama" aria-pressed="false"><span></span></button>
+</div></div></section>
+<section class="intro" aria-label="About NLC Lab"><div class="wrap intro-layout">
+<p>We study AI agents that find new ways to solve problems and carry out complex tasks.</p>
 
-  <!-- University Symbol -->
-  <div class="navbar-container">
-    <div class="navbar">
-      <div class="brand">
-          <img src="images/uos_icon2.png" alt="University Symbol"  style="width: 70px; height: auto;"> 
-          <p>NLC Lab @UOS</p>
-      </div>
-      <div class="nav-links">
-          <a href="index.html">Home</a>
-          <a href="members.html">Members</a>
-          <a href="research.html">Research</a>
-          <a href="publications.html">Publications</a>
-          <a href="contact.html">Hiring</a>
-      </div>
-    </div> 
-
-
-    <div class="header">
-      <h1>Welcome to NLC Lab</h1>
-      <div class="line"></div>
-      <h2>Natural Language Computing Lab</h2>
+</div></section>
+<section id="research" class="section wrap" aria-labelledby="research-heading">
+  <h2 id="research-heading">Research</h2>
+  <div class="research-layout">
+    <div class="research-topics">
+      <article>
+        <h3>Discovering New Solutions</h3>
+        <p>How can an agent find a solution when no recipe exists? We study how agents compare approaches, learn from failed attempts, and turn one successful run into a skill they can use on a different problem.</p>
+      </article>
+      <article>
+        <h3>Agent Autonomy</h3>
+        <p>Given a goal, what should an agent decide for itself? We study how agents revise plans when new evidence appears, ask when information is missing, and know when to hand a decision back to a person.</p>
+      </article>
+      <article>
+        <h3>Complex Workflows</h3>
+        <p>We design agents that work across documents, tools, and people. In a document review, that means checking each requirement against evidence, returning to the step that needs fixing, and verifying what is complete.</p>
+      </article>
     </div>
+    <figure class="frontier" style="min-width:0">
+  <div class="frontier-plate">
+    <video id="frontier-motion" width="1536" height="840" muted loop playsinline controls preload="metadata"
+      aria-label="An agent explores ideas, converges on three known solutions, and crosses the prior frontier to a novel discovery"
+      style="display:block;width:100%;height:auto;aspect-ratio:1536/840"
+      poster="assets/research-frontier.png">
+      <source src="assets/research-frontier.mp4" type="video/mp4">
+      <img src="assets/research-frontier.png" alt="Three paths end at known solutions. A fourth crosses the prior frontier to a novel discovery." style="display:block;width:100%;height:auto">
+    </video>
+    <script>
+    (() => {
+      const video = document.getElementById('frontier-motion');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.35)) return;
+        observer.disconnect();
+        if (video.paused && video.currentTime === 0) video.play().catch(() => {});
+      }, {threshold: 0.35});
+      observer.observe(video);
+    })();
+    </script>
   </div>
-
-  <div class="content-container">
-    <br>
-    <h1><span>Natural Language Computing Laboratory</span> </h1>
-    <p style="line-height: 1.9;">At the NLC Lab, we investigate how language and reasoning can serve as the foundation for general intelligence. Starting from large language models, we design agentic systems that learn from experience, evaluate their own reasoning, and adapt over time. Our ultimate goal is to advance toward robust and trustworthy artificial general intelligence grounded in evidence and reflection.</p>
-          
-
-    <br><hr>
-    <h2><span>Now Hiring</span></h2>
-    <ul>
-      <li>Our research group is seeking motivated MS/PhD students to join our team. </br></li>
-      <p>We provide the necessary mentoring and support to help you achieve your research goals, including publishing research papers in top-tier AI conferences.</br></p>
-      <p>If you are interested in joining our team, please contact us at [kyungjae.lee@uos.ac.kr]. We look forward to hearing more about your research interests and experiences.</br></p>
-    </ul>
-
-    <br><hr>
-    <h2><span>News</span></h2>
-    <ul>
-      <li>Natural Language Computing Laboratory begins! (2024-03-01)</li>
-    </ul>
-
-    <br><hr>
-    <h2><span>Research Area</span></h2>
-
-    <div style="line-height:190%;">
-      <ul>
-        <li>We are now working on the following research topics. Please feel free to contact us if you are interested in working on one of these research topics.
-        </br></li>
-        <ul>
-          <li>Self-Evolving Agents, Agent-in-the-Loop, Self-Improving Systems</li>
-          <li>Trustworthy Agentic Systems, Hallucination, Factuality, Consistency</li>
-          <li>Agentic LLM Workflow, Planning, Context Management</li>
-        </ul>
-        
-      </ul>
-      <br><hr>
-    </div> 
-    
-  </div> 
-
-  <!-- Bottom Navbar -->
-  <div id="bottom-container">
-    <div id="bottom-navbar">
-      <ul>
-        <p>Information and Technology Building 304</br></p>
-        <p>University of Seoul, 163 Seoulsiripdaero, Dongdaemun-gu, Seoul 02504, South Korea</p>
-      </ul>
-    </div>
+  <figcaption>Three paths converge on known solutions. From an earlier branch point, the agent pursues a new hypothesis beyond the prior frontier and makes a discovery.</figcaption>
+</figure>
   </div>
+</section>
 
-  <!-- Footer Navbar -->
-  <div id="footer-container">
-    <div id="footer-navbar">
-      <div class="copyright">Copyright 2024, Natural Language Computing Lab, Department of Computer Science at The University of SEOUL.</div>
-            
-    </div>
-  </div>
+<section id="publications" class="section band" aria-labelledby="pub-heading"><div class="wrap">
+<h2 id="pub-heading">Recent Publications</h2>
+<div class="papers">
+<article class="paper"><span class="venue">ICLR 2026</span><div><h3><a href="https://arxiv.org/abs/2508.19113">Hybrid Deep Searcher: Scalable Parallel and Sequential Search Reasoning</a></h3></div></article>
+<article class="paper"><span class="venue">EMNLP 2025 · Findings</span><div><h3><a href="https://aclanthology.org/2025.findings-emnlp.1085/">Assessing LLM Reasoning Steps via Principal Knowledge Grounding</a></h3></div></article>
+<article class="paper"><span class="venue">ACL 2025</span><div><h3><a href="https://aclanthology.org/2025.acl-industry.85/">One Missing Piece for Open-Source Reasoning Models: A Dataset to Mitigate Cold-Starting Short CoT LLMs in RL</a></h3></div></article>
+<article class="paper"><span class="venue">NAACL 2025 · Best Paper</span><div><h3><a href="https://aclanthology.org/2025.naacl-long.303/">The BiGGen Bench: A Principled Benchmark for Fine-grained Evaluation of Language Models with Language Models</a></h3></div></article>
+</div><p><a href="publications.html">All publications</a></p>
+</div></section>
+<section id="join" class="section wrap" lang="ko"><h2>대학원 지원</h2><p>석사·박사 과정 문의: <a href="mailto:kyungjae.lee@uos.ac.kr">kyungjae.lee@uos.ac.kr</a> · <a href="contact.html">지원 안내</a></p></section>
+</main>
+<footer><div class="wrap">
+<strong>Natural Language Computing Laboratory · University of Seoul</strong><br>
+Information and Technology Building, Room 304<br>
+University of Seoul, 163 Seoulsiripdaero, Dongdaemun-gu, Seoul 02504, South Korea
+</div></footer>
 
-
+<script>
+(() => {
+  const hero = document.querySelector('#home');
+  const photos = Array.from(hero.querySelectorAll('.campus-photo'));
+  const controls = hero.querySelector('.campus-controls');
+  const dots = Array.from(controls.querySelectorAll('.campus-dot'));
+  const toggle = controls.querySelector('.campus-toggle');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const interval = 7000;
+  let active = 0, auto = !motion.matches, hovering = false, handle;
+  const show = index => {
+    photos[active].classList.remove('is-current');
+    dots[active].setAttribute('aria-pressed', 'false');
+    active = index;
+    photos[active].classList.add('is-current');
+    dots[active].setAttribute('aria-pressed', 'true');
+  };
+  const refresh = () => {
+    window.clearTimeout(handle);
+    toggle.classList.toggle('is-paused', !auto);
+    toggle.setAttribute('aria-label', auto ? 'Pause campus slideshow' : 'Play campus slideshow');
+    if (auto && !document.hidden && !hovering) {
+      handle = window.setTimeout(() => {
+        const next = (active + 1) % photos.length;
+        if (photos[next].complete && photos[next].naturalWidth) show(next);
+        refresh();
+      }, interval);
+    }
+  };
+  toggle.addEventListener('click', () => { auto = !auto; refresh(); });
+  dots.forEach((dot, index) => dot.addEventListener('click', () => {
+    if (photos[index].complete && photos[index].naturalWidth) show(index);
+    auto = false;
+    refresh();
+  }));
+  controls.addEventListener('focusin', e => {
+    if (e.target.matches(':focus-visible')) { auto = false; refresh(); }
+  });
+  controls.addEventListener('focusout', e => {
+    if (!controls.contains(e.relatedTarget)) refresh();
+  });
+  hero.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; refresh(); } });
+  hero.addEventListener('pointerleave', () => { hovering = false; refresh(); });
+  document.addEventListener('visibilitychange', refresh);
+  motion.addEventListener('change', e => { auto = !e.matches; refresh(); });
+  controls.hidden = false;
+  refresh();
+})();
+</script>
 </body>
 </html>
